@@ -17,17 +17,17 @@ There are **no scripts here**. That's intentional — you'll write them yourself
 
 ## Branch Structure
 
-Each episode has its own branch containing all the code written **up to and including that lesson**. If you fall behind, want to skip ahead, or need to check your work, just switch branches.
+Each episode has its own branch containing all the code written **up to and including that part**. If you fall behind, want to skip ahead, or need to check your work, just switch branches.
 
 
-To jump to a specific lesson:
+To jump to a specific part:
 ```bash
-git checkout lesson-5
+git checkout part-5
 ```
 
-To compare what changed between two lessons:
+To compare what changed between two parts:
 ```bash
-git diff lesson-4..lesson-5
+git diff part-4..part-5
 ```
 
 ---
