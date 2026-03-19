@@ -3,8 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(CarMotor))]
 public class PlayerCarMovement : MonoBehaviour
 {
+    [SerializeField] private CarMovementStatsSO _stats;
     private CarMotor _motor;
-
     private float _throttle = 0.0f;
     private float _steering = 0.0f;
 
@@ -17,7 +17,7 @@ public class PlayerCarMovement : MonoBehaviour
     {
         if (GameInput.Instance == null)
         {
-            Debug.LogError("GameInput.Instance missing from scene");
+            Debug.LogError("GameInput.Instance missing from scene", this);
             enabled = false;
             return;
         }
@@ -33,23 +33,30 @@ public class PlayerCarMovement : MonoBehaviour
         GameInput.Instance.SteeringChanged -= OnSteeringChanged;
     }
 
-    private void OnThrottleChanged(float value)
-    {
-        Debug.Log($"PlayerCarMovement:OnThrottleChanged: {value}");
-        _throttle = value;
-    }
-
     private void OnSteeringChanged(float value)
     {
-        Debug.Log($"PlayerCarMovement:OnSteeringChanged: {value}");
         _steering = value;
+    }
+
+    private void OnThrottleChanged(float value)
+    {
+        _throttle = value;
     }
 
     private void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
-        _motor.Velocity += _throttle * 3f * dt;
+        if (_throttle > 0f)
+            _motor.Velocity += _throttle * _stats.Acceleration * dt;
+        else
+            _motor.Velocity -= _stats.Friction * dt;
+
+        _motor.Velocity = Mathf.Clamp(_motor.Velocity, 0f, _stats.MaxSpeed);
         _motor.MoveForward(dt);
-        transform.Rotate(0f, 0f, 400f * dt * _steering);
+
+        float speedFraction = _motor.Velocity / _stats.MaxSpeed;
+        float steerFactor = _stats.SteeringBySpeed.Evaluate(speedFraction) * _stats.SteerStrength;
+
+        transform.Rotate(0f, 0f, steerFactor * dt * _steering);
     }
 }
