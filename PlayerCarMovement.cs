@@ -22,6 +22,13 @@ public class PlayerCarMovement : MonoBehaviour
             return;
         }
 
+        if (_stats == null)
+        {
+            Debug.LogError("CarMovementStatsSO missing", this);
+            enabled = false;
+            return;
+        }
+
         GameInput.Instance.ThrottleChanged += OnThrottleChanged;
         GameInput.Instance.SteeringChanged += OnSteeringChanged;
     }
