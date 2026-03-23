@@ -1,9 +1,17 @@
 using UnityEngine;
 
+public enum CarState
+{
+    Driving,
+    Bouncing
+}
+
 public class CarCore : MonoBehaviour
 {
     [SerializeField] private CarDefinitionSO _carDefinition;
     [SerializeField] private SpriteRenderer _carSpriteRenderer;
+
+    public CarState State { get; private set; } = CarState.Driving;
 
     private void Awake()
     {
@@ -23,5 +31,13 @@ public class CarCore : MonoBehaviour
 
         _carSpriteRenderer.sprite = _carDefinition.CarSprite;
         Debug.Log($"Car ready: {_carDefinition}");
+    }
+
+    public void ChangeState(CarState newState)
+    {
+        if (State == newState) return;
+          
+        Debug.Log($"CarCore ChangeState: {newState}");
+        State = newState;
     }
 }

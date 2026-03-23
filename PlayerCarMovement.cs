@@ -1,16 +1,21 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CarMotor))]
+[RequireComponent(typeof(CarCore))]
 public class PlayerCarMovement : MonoBehaviour
 {
     [SerializeField] private CarMovementStatsSO _stats;
+
     private CarMotor _motor;
+    private CarCore _core;
+
     private float _throttle = 0.0f;
     private float _steering = 0.0f;
 
     private void Awake()
     {
         _motor = GetComponent<CarMotor>();
+        _core = GetComponent<CarCore>();
     }
 
     private void Start()
@@ -52,7 +57,10 @@ public class PlayerCarMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (_core.State != CarState.Driving) return;
+
         float dt = Time.fixedDeltaTime;
+
         if (_throttle > 0f)
             _motor.Velocity += _throttle * _stats.Acceleration * dt;
         else
