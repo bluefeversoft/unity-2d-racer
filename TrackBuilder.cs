@@ -22,6 +22,16 @@ public class TrackBuilder : MonoBehaviour
 
         BuildWaypoints();
         ConnectWaypoints();
+
+        if (_waypoints.Count == 0)
+        {
+            Debug.LogError("TrackBuilder: no waypoints built");
+            return;
+        }
+
+        var allCarWaypoints = FindObjectsByType<CarWaypoints>(FindObjectsSortMode.None);
+        foreach (var cw in allCarWaypoints)
+            cw.Initialise(_waypoints);
     }
 
     private void BuildWaypoints()
