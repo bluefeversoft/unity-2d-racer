@@ -1,0 +1,61 @@
+using UnityEngine;
+
+public class Waypoint
+{
+    public Vector2 Position { get; private set; }
+
+    public Waypoint Next { get; private set; }
+    public Waypoint Prev { get; private set; }
+    public float RadiusFactor { get; private set; }
+   
+    private Vector2 _leftDir;
+    private Vector2 _rightDir;
+    private float _leftClearance;
+    private float _rightClearance;
+    private float _turnRadius;
+
+
+    public Waypoint(Vector2 position)
+    {
+        Position = position;
+    }
+
+    public void Initialise(
+        float radiusFactor, float turnRadius,
+        Vector2 leftDir,  Vector2 rightDir, 
+        float leftClearance, float rightClearance)
+    {
+        _leftDir       = leftDir;
+        _rightDir      = rightDir;
+        _leftClearance  = leftClearance;
+        _rightClearance = rightClearance;
+        RadiusFactor  = radiusFactor;
+        _turnRadius = turnRadius;
+    }
+
+    public void Connect(Waypoint prev, Waypoint next)
+    {
+        Prev = prev;
+        Next = next;
+    }
+    
+    public override string ToString()
+    {
+        return $"Waypoint(pos={Position} left={_leftClearance:F2} right={_rightClearance:F2} turnRadius={_turnRadius:F2} radiusFactor={RadiusFactor:F2})";
+    }
+
+    public void DrawGizmos()
+    {
+        Gizmos.color = Color.Lerp(Color.green, Color.red, RadiusFactor);
+        Gizmos.DrawSphere(Position, 0.15f);
+
+        Gizmos.color = Color.white;
+        Gizmos.DrawLine(Position, Next.Position);
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawLine(Position, Position + _leftDir * _leftClearance);
+
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawLine(Position, Position + _rightDir * _rightClearance);
+    }
+}
