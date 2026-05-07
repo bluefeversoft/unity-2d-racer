@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 
@@ -14,6 +15,7 @@ public class CarCore : MonoBehaviour
     [SerializeField] private SpriteRenderer _carSpriteRenderer;
 
     public CarState State { get; private set; } = CarState.Driving;
+    public event Action BounceEnded;
 
     private void Awake()
     {
@@ -39,6 +41,10 @@ public class CarCore : MonoBehaviour
 
         Debug.Log($"CarCore ChangeState: {newState}");
 
+        bool leavingBounce = State == CarState.Bouncing;
         State = newState;
+
+        if(leavingBounce) BounceEnded?.Invoke();
+
     }
 }

@@ -38,6 +38,17 @@ public class Waypoint
         Prev = prev;
         Next = next;
     }
+
+    public Vector2 GetTargetPosition(float weight)
+    {
+        if(Mathf.Approximately(weight, 0f)) return Position;
+
+        float amount = Mathf.Abs(weight);
+
+        return weight > 0f 
+        ? Position + _rightDir * ( amount * _rightClearance)
+        : Position + _leftDir * ( amount * _leftClearance);
+    }
     
     public override string ToString()
     {
