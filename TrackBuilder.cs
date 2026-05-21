@@ -56,7 +56,7 @@ public class TrackBuilder : MonoBehaviour
         _waypoints.Clear();
 
         _splineLength = _spline.CalculateLength();
-        Debug.Log($"TrackBuilder: spline length={_splineLength:F2}, interval={_interval}");
+        //Debug.Log($"TrackBuilder: spline length={_splineLength:F2}, interval={_interval}");
 
         float distance = 0f;
         while (distance < _splineLength)
@@ -66,7 +66,7 @@ public class TrackBuilder : MonoBehaviour
             distance += _interval;
         }
 
-        Debug.Log($"TrackBuilder: built {_waypoints.Count} waypoints");
+        //Debug.Log($"TrackBuilder: built {_waypoints.Count} waypoints");
     }
 
     private void ConnectWaypoints()

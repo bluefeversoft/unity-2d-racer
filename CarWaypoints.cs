@@ -21,7 +21,7 @@ public class CarWaypoints : MonoBehaviour
         _currentWaypoint = waypoints[0];
         SetWeightedCarTargetPosition(0f);
         UpdateMarker();
-        Debug.Log($"CarWaypoints Initialise Complete {_currentWaypoint}");
+        //Debug.Log($"CarWaypoints Initialise Complete {_currentWaypoint}");
 
         WaypointAdvanced?.Invoke();
     }

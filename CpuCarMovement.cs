@@ -79,7 +79,7 @@ public class CpuCarMovement : MonoBehaviour
         _deviationWeight = Mathf.Clamp(newWeight, -_deviationLimit, _deviationLimit);
         _carWaypoints.SetWeightedCarTargetPosition(_deviationWeight);
         _targetSpeed = Mathf.Lerp(_allowedMaxSpeed, _allowedMinSpeed, wp.Next.Next.RadiusFactor);
-        Debug.Log($"{name} advanced — next corner targetSpeed={_targetSpeed:F2}");
+        //Debug.Log($"{name} advanced — next corner targetSpeed={_targetSpeed:F2}");
         UpdateDebugLabel(stepChange);
     }
 
