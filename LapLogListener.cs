@@ -13,8 +13,8 @@ public class LapLogListener : MonoBehaviour
         RaceEvents.LapCompleted -= OnLapCompleted;
     }
 
-    private void OnLapCompleted(CarCore car, float lapTime)
+    private void OnLapCompleted(CarCore car, float lapTime, int laps)
     {
-        Debug.Log($"[LapLog] {car.name} lap: {lapTime:F2}");
+        Debug.Log($"[LapLog] {car.name} lapTime: {lapTime:F2} laps: {laps}");
     }
 }

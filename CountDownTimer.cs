@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -8,7 +9,8 @@ public class CountDownTimer : MonoBehaviour
 
     private bool _started;
 
-    private void Start()
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
     {
         if (GameInput.Instance == null)
         {
@@ -16,13 +18,13 @@ public class CountDownTimer : MonoBehaviour
             enabled = false;
             return;
         }
+
         if (_label == null)
         {
             Debug.LogError("CountDownTimer label missing");
             enabled = false;
             return;
         }
-
         _label.gameObject.SetActive(false);
         GameInput.Instance.StartRacePressed += OnStartRacePressed;
     }
@@ -35,16 +37,15 @@ public class CountDownTimer : MonoBehaviour
 
     private void OnStartRacePressed()
     {
-        if (_started) return;
+        if(_started) return;
         _started = true;
-        StartCoroutine(RunCountdown());
+        StartCoroutine(RunCountDown());
     }
 
-    private IEnumerator RunCountdown()
+    private IEnumerator RunCountDown()
     {
         _label.gameObject.SetActive(true);
-
-        _label.text = "3";
+        
         yield return new WaitForSeconds(1f);
 
         _label.text = "2";
@@ -55,7 +56,7 @@ public class CountDownTimer : MonoBehaviour
 
         _label.text = "GO!";
         RaceEvents.EmitRaceStart();
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.3f);
 
         _label.gameObject.SetActive(false);
     }

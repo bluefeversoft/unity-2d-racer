@@ -18,6 +18,9 @@ public class CarCore : MonoBehaviour
     public CarState State { get; private set; } = CarState.Waiting;
     public event Action BounceEnded;
 
+    public string CarName => _carDefinition.CarName;
+    public Sprite CarSprite => _carDefinition.CarSprite;
+
     private void Awake()
     {
         if (_carDefinition == null)
@@ -41,14 +44,14 @@ public class CarCore : MonoBehaviour
         RaceEvents.RaceStart += OnRaceStart;
     }
 
-    private void OnDisable()
-    {
-        RaceEvents.RaceStart -= OnRaceStart;
-    }
-
     private void OnRaceStart()
     {
         ChangeState(CarState.Driving);
+    }
+
+    private void OnDisable()
+    {
+        RaceEvents.RaceStart -= OnRaceStart;
     }
 
     public void ChangeState(CarState newState)

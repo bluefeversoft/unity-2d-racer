@@ -17,6 +17,7 @@ public class CpuCarMovement : MonoBehaviour
     private CarMotor _motor;
     private CarCore _core;
     private CarWaypoints _carWaypoints;
+    
 
     private float _targetSpeed;
     private float _allowedMaxSpeed;

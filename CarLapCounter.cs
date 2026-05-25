@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(CarCore))]
 public class CarLapCounter : MonoBehaviour
 {
+    private int _completedLaps = 0;
     private int _totalVerifications;
     private int _nextExpectedVerification = 0;
     private float _lapTime = 0f;
@@ -59,8 +60,9 @@ public class CarLapCounter : MonoBehaviour
 
     private void CompleteLap()
     {
-        Debug.Log($"{name} CompleteLap lapTime={_lapTime:F2}");
-        RaceEvents.EmitLapCompleted(_core, _lapTime);
+        _completedLaps++;
+        Debug.Log($"{name} CompleteLap: {_completedLaps} lapTime={_lapTime:F2}");
+        RaceEvents.EmitLapCompleted(_core, _lapTime, _completedLaps);
         _lapTime = 0.0f;
     }
 

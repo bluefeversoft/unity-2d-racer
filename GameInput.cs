@@ -1,10 +1,9 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System;
 
-public class GameInput : MonoBehaviour,
-    GameInputActions.ICarActions,
-    GameInputActions.IUiCountDownActions
+public class GameInput : MonoBehaviour, 
+        GameInputActions.ICarActions, GameInputActions.IUiCountDownActions
 {
     public static GameInput Instance { get; private set; }
 
@@ -42,18 +41,18 @@ public class GameInput : MonoBehaviour,
 
     public void OnThrottle(InputAction.CallbackContext context)
     {
-        Debug.Log($"Throttle: {context.ReadValue<float>()}");
+        //Debug.Log($"Throttle: {context.ReadValue<float>()}");
         ThrottleChanged?.Invoke(context.ReadValue<float>());
     }
 
     public void OnSteering(InputAction.CallbackContext context)
     {
-        Debug.Log($"Steering: {context.ReadValue<float>()}");
+        //Debug.Log($"Steering: {context.ReadValue<float>()}");
         SteeringChanged?.Invoke(context.ReadValue<float>());
     }
 
     public void OnStartRace(InputAction.CallbackContext context)
     {
-        if (context.performed) StartRacePressed?.Invoke();
+        if(context.started) StartRacePressed?.Invoke();
     }
 }
