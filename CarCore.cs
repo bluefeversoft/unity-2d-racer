@@ -42,6 +42,7 @@ public class CarCore : MonoBehaviour
     private void OnEnable()
     {
         RaceEvents.RaceStart += OnRaceStart;
+        RaceEvents.RaceOver += OnRaceOver;
     }
 
     private void OnRaceStart()
@@ -52,6 +53,12 @@ public class CarCore : MonoBehaviour
     private void OnDisable()
     {
         RaceEvents.RaceStart -= OnRaceStart;
+        RaceEvents.RaceOver -= OnRaceOver;
+    }
+
+    private void OnRaceOver()
+    {
+        ChangeState(CarState.Waiting);
     }
 
     public void ChangeState(CarState newState)
