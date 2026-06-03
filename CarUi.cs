@@ -24,7 +24,7 @@ public class CarUi : MonoBehaviour
     private void UpdateLabels(float lapTime, int laps)
     {
         _lapTimeLabel.text = $"Last: {lapTime:0.00}s";
-        _lapLabel.text = $"Laps: {laps:D2}";
+        _lapLabel.text = $"Lap: {laps + 1:D2}";
     }
 
     private void OnLapCompleted(CarCore car, float lapTime, int laps)

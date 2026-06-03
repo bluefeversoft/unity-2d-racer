@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -56,7 +57,7 @@ public class CarCore : MonoBehaviour
         RaceEvents.RaceOver -= OnRaceOver;
     }
 
-    private void OnRaceOver()
+    private void OnRaceOver(List<CarRaceData> _)
     {
         ChangeState(CarState.Waiting);
     }

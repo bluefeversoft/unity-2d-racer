@@ -48,8 +48,20 @@ public class RaceController : MonoBehaviour
     private void FinishRace(CarRaceData data)
     {
         _finished = true;
-        Debug.Log($"[RaceController] Race over! Winner is: {data.CarName} in {_raceTime:0.00}s");
-        RaceEvents.EmitRaceOver();
+        data.SetTotalTime(_raceTime);
+        string log = $"[RaceController] Race over! Winner is: {data.CarName} in {data.TotalTime:0.00}s";
+        log += $" best:{data.BestLap:0.00}s";
+        Debug.Log(log);
+        var standings =  new List<CarRaceData>(_raceData.Values);
+
+        standings.Sort((a, b) =>
+        {
+            int compareLaps = b.CompletedLaps.CompareTo(a.CompletedLaps);
+            if(compareLaps != 0) return compareLaps;
+            return a.TotalTime.CompareTo(b.TotalTime);
+        });
+
+        RaceEvents.EmitRaceOver(standings);
     }
 
 
@@ -60,7 +72,9 @@ public class RaceController : MonoBehaviour
 
         data.AddLapTime(lapTime);
 
-        Debug.Log($"[RaceController] {data.CarName} lap: {data.CompletedLaps} / {_totalLaps}");
+        string log = $"[RaceController] {data.CarName} lap: {data.CompletedLaps} / {_totalLaps}";
+        log += $" best:{data.BestLap:0.00}s";
+        Debug.Log(log);
     
         if(data.RaceCompleted)
         {
