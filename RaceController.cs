@@ -6,11 +6,14 @@ using UnityEngine;
 public class RaceController : MonoBehaviour
 {
     [SerializeField] private int _totalLaps = 3;
+    [SerializeField] private float _graceTime = 5.0f;
 
     private Dictionary<CarCore, CarRaceData> _raceData = new();    
-    private bool _started;
-    private bool _finished;
-    private float _raceTime;
+    private bool _started = false;
+    private bool _finished = false;
+    private bool _graceTimerRunning = false;
+    private float _raceTime = 0.0f;
+    private float _finishDeadline = 0.0f;
 
     void Awake()
     {
@@ -38,6 +41,11 @@ public class RaceController : MonoBehaviour
     {
         if(!_started || _finished) return;
         _raceTime += Time.deltaTime;
+
+        if(_graceTimerRunning && _raceTime > _finishDeadline)
+        {
+            FinishRace();
+        }
     }
 
     private void OnRaceStart()
@@ -45,15 +53,27 @@ public class RaceController : MonoBehaviour
         _started = true;
     }
 
-    private void FinishRace(CarRaceData data)
+    private bool AllCarsFinished()
+    {
+        foreach (var data in _raceData.Values)
+        {
+            if(!data.RaceCompleted) return false;
+        }
+        return true;
+    }
+
+    private void FinishRace()
     {
         _finished = true;
-        data.SetTotalTime(_raceTime);
-        string log = $"[RaceController] Race over! Winner is: {data.CarName} in {data.TotalTime:0.00}s";
-        log += $" best:{data.BestLap:0.00}s";
-        Debug.Log(log);
-        var standings =  new List<CarRaceData>(_raceData.Values);
 
+        Debug.Log($"Race finished at race time {_raceTime:0.00}s");
+
+        foreach (var car in _raceData.Keys)
+        {
+            car.SetRaceOver();
+        }
+
+        var standings =  new List<CarRaceData>(_raceData.Values);
         standings.Sort((a, b) =>
         {
             int compareLaps = b.CompletedLaps.CompareTo(a.CompletedLaps);
@@ -71,14 +91,27 @@ public class RaceController : MonoBehaviour
         if(!_raceData.TryGetValue(car, out var data)) return;
 
         data.AddLapTime(lapTime);
-
-        string log = $"[RaceController] {data.CarName} lap: {data.CompletedLaps} / {_totalLaps}";
-        log += $" best:{data.BestLap:0.00}s";
-        Debug.Log(log);
     
         if(data.RaceCompleted)
         {
-            FinishRace(data);
+            car.SetRaceOver();
+            data.SetTotalTime(_raceTime);
+            string log = $"[RaceController] {data.CarName} Finished!";
+            log += $" best:{data.BestLap:0.00}s total time:{data.TotalTime:0.00}s";
+            Debug.Log(log);
+
+            if(AllCarsFinished())
+            {
+                FinishRace();
+                return;
+            }
+
+            if(!_graceTimerRunning)
+            {
+                _graceTimerRunning = true;
+                _finishDeadline = _raceTime + _graceTime;
+                Debug.Log($"Started grace time at race time:{_raceTime:0.00}s deadline:{_finishDeadline:0.00}s");
+            }
         }
     }
 }
