@@ -59,10 +59,11 @@ public class TrackBuilder : MonoBehaviour
         //Debug.Log($"TrackBuilder: spline length={_splineLength:F2}, interval={_interval}");
 
         float distance = 0f;
+        int index = 0;
         while (distance < _splineLength)
         {
             float3 splinePosition = _spline.EvaluatePosition(distance / _splineLength);
-            _waypoints.Add(new Waypoint(new Vector2(splinePosition.x, splinePosition.y)));
+            _waypoints.Add(new Waypoint(new Vector2(splinePosition.x, splinePosition.y), index++));
             distance += _interval;
         }
 

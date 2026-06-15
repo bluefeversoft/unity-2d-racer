@@ -11,6 +11,8 @@ public class CarWaypoints : MonoBehaviour
     private Waypoint _currentWaypoint;
     private Vector2 _weightedCarTargetPosition;
 
+    public int Count => _allWaypoints.Count;
+    public float NormalizedProgress => CurrentWaypoint.Index / (float)Count;
     public Waypoint CurrentWaypoint => _currentWaypoint;
     public Vector2 WeightedCurrentPostion => _weightedCarTargetPosition;
     public event Action WaypointAdvanced;

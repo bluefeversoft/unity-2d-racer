@@ -68,9 +68,14 @@ public class RaceController : MonoBehaviour
 
         Debug.Log($"Race finished at race time {_raceTime:0.00}s");
 
-        foreach (var car in _raceData.Keys)
+        foreach (var (car, data) in _raceData)
         {
             car.SetRaceOver();
+
+            if(data.RaceCompleted) continue;
+
+            data.ForceFinish(_raceTime, car.NormalizedProgress);
+            Debug.Log($"Race DNF {car.CarName} {car.NormalizedProgress:0.00} {data.TotalProgress:0.00}");
         }
 
         var standings =  new List<CarRaceData>(_raceData.Values);
@@ -78,7 +83,11 @@ public class RaceController : MonoBehaviour
         {
             int compareLaps = b.CompletedLaps.CompareTo(a.CompletedLaps);
             if(compareLaps != 0) return compareLaps;
-            return a.TotalTime.CompareTo(b.TotalTime);
+
+            if(a.RaceCompleted && b.RaceCompleted)
+                return a.TotalTime.CompareTo(b.TotalTime);
+            
+            return b.TotalProgress.CompareTo(a.TotalProgress);
         });
 
         RaceEvents.EmitRaceOver(standings);

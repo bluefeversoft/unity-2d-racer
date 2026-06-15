@@ -26,8 +26,9 @@ public class LeaderBoard : MonoBehaviour
         string text = $"Car<pos={_pos1}>Time<pos={_pos2}>Best<pos={_pos3}>Laps";
         foreach (var d in standings)
         {
+            string timeText = d.RaceCompleted ? $"{d.TotalTime:0.00}s": "DNF";
             text += "\n" + d.CarName +
-                    $"<pos={_pos1}>{d.TotalTime:0.00}s" +
+                    $"<pos={_pos1}>{timeText}" +
                     $"<pos={_pos2}>{d.BestLap:0.00}s" +
                     $"<pos={_pos3}>{d.CompletedLaps:D2}";
         }

@@ -21,6 +21,9 @@ public class CarCore : MonoBehaviour
 
     public string CarName => _carDefinition.CarName;
     public Sprite CarSprite => _carDefinition.CarSprite;
+    public float NormalizedProgress => _carWaypoints.NormalizedProgress;
+
+    private CarWaypoints _carWaypoints;
 
     private void Awake()
     {
@@ -36,6 +39,15 @@ public class CarCore : MonoBehaviour
             enabled = false;
             return;
         }
+
+        _carWaypoints = GetComponent<CarWaypoints>();
+        if (_carWaypoints == null)
+        {
+            Debug.LogError("CarWaypoints missing from scene");
+            enabled = false;
+            return;
+        }
+
         _carSpriteRenderer.sprite = _carDefinition.CarSprite;
         Debug.Log($"Car ready: {_carDefinition}");
     }

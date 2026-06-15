@@ -91,7 +91,8 @@ public class CpuCarMovement : MonoBehaviour
             $"Weighted WP: {_carWaypoints.WeightedCurrentPostion:F2}\n" + 
             $"Target Speed: {_targetSpeed:F2}\n" + 
             $"Dev. Weight: {_deviationWeight:F2}\n" + 
-            $"Step Change: {stepChange:F2}\n";
+            $"Step Change: {stepChange:F2}\n" +
+            $"Progress: {_carWaypoints.NormalizedProgress:F2}\n";
     }
 
     private void FixedUpdate()

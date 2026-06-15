@@ -3,6 +3,7 @@ using UnityEngine;
 public class Waypoint
 {
     public Vector2 Position { get; private set; }
+    public int Index { get; private set; }
 
     public Waypoint Next { get; private set; }
     public Waypoint Prev { get; private set; }
@@ -15,9 +16,10 @@ public class Waypoint
     private float _turnRadius;
 
 
-    public Waypoint(Vector2 position)
+    public Waypoint(Vector2 position, int index)
     {
         Position = position;
+        Index = index;
     }
 
     public void Initialise(
@@ -52,7 +54,7 @@ public class Waypoint
     
     public override string ToString()
     {
-        return $"Waypoint(pos={Position} left={_leftClearance:F2} right={_rightClearance:F2} turnRadius={_turnRadius:F2} radiusFactor={RadiusFactor:F2})";
+        return $"Waypoint(idx={Index} pos={Position} left={_leftClearance:F2} right={_rightClearance:F2} turnRadius={_turnRadius:F2} radiusFactor={RadiusFactor:F2})";
     }
 
     public void DrawGizmos()
