@@ -12,6 +12,7 @@ public class GameInput : MonoBehaviour,
     public event Action<float> ThrottleChanged;
     public event Action<float> SteeringChanged;
     public event Action StartRacePressed;
+    public event Action TestPressed;
 
     private void Awake()
     {
@@ -54,5 +55,10 @@ public class GameInput : MonoBehaviour,
     public void OnStartRace(InputAction.CallbackContext context)
     {
         if(context.started) StartRacePressed?.Invoke();
+    }
+
+    public void OnTest(InputAction.CallbackContext context)
+    {
+        if(context.started) TestPressed?.Invoke();
     }
 }

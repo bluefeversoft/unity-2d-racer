@@ -7,7 +7,8 @@ public enum CarState
 {
     Waiting,
     Driving,
-    Bouncing
+    Bouncing,
+    Slipping
 }
 
 
