@@ -1,10 +1,12 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class OilDropper : MonoBehaviour
-{
-    [SerializeField] private OilSlick _slickPrefab;
+{    
+    [SerializeField] private OilSlickPool _pool;
     [SerializeField] private Vector2 _dropTimeRange = new(3f, 8f);
+    [SerializeField] private Vector2 _lifeTimeRange = new(4f, 6f);
     [SerializeField] private float _dropScatter = 1.0f;
 
     private float _nextDropTime;
@@ -16,6 +18,13 @@ public class OilDropper : MonoBehaviour
         if(!TryGetComponent<SplineWalker2D>(out _))
         {
             Debug.LogError("OilDropper missing SplineWalker2D");
+            enabled = false;
+            return;
+        }
+
+        if(_pool == null)
+        {
+            Debug.LogError("OilDropper missing OilSlickPool");
             enabled = false;
             return;
         }
@@ -58,7 +67,19 @@ public class OilDropper : MonoBehaviour
     {
         Vector2 offset = Random.insideUnitCircle * _dropScatter;
         Vector2 position = (Vector2)transform.position + offset;
-        Instantiate(_slickPrefab, position, Quaternion.identity);
+
+        OilSlick slick = _pool.Get();
+        slick.transform.position = position;
+
+        float life = Random.Range(_lifeTimeRange.x, _lifeTimeRange.y);
+
+        StartCoroutine(ReturnAfter(slick, life));
+    }
+
+    private IEnumerator ReturnAfter(OilSlick slick, float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        _pool.Release(slick);
     }
 
     private void ScheduleDrop()
